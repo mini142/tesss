@@ -1,0 +1,154 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket Cinema 2026 | Pendaftaran Lomba Film</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--h:#050505;--p:#ff036c;--b:#0094ff;--w:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{overflow-x:hidden;margin:0;font:16px/1.6 Montserrat,sans-serif;color:var(--h);background:var(--w)}
+h1,h2{font-family:Bangers,cursive;font-weight:400;letter-spacing:1px;line-height:1.1;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,7vw,4.5rem)}h2{font-size:2.5rem}
+section,header{padding:56px max(20px,calc(50% - 380px))}header{text-align:center}
+header img{width:min(560px,100%);animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
+.clap{height:28px;background:repeating-linear-gradient(120deg,var(--h) 0 30px,var(--w) 30px 60px);animation:jalan 3s linear infinite}
+@keyframes jalan{to{background-position:69px 0}}@keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+.btn{display:inline-block;background:var(--p);color:var(--h);border:3px solid var(--h);padding:12px 26px;font:800 1rem Montserrat;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 var(--h);transition:.15s}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--h)}.btn:disabled{opacity:.5}
+#timer{display:flex;gap:20px;justify-content:center;margin:24px}#timer b{display:block;font:2.6rem Bangers;color:var(--b)}
+.gelap{background:#050505;color:var(--w)}
+details{border-bottom:2px solid #444;padding:14px 0}summary{cursor:pointer;font-weight:800}
+.baris{margin-bottom:22px}.judul{display:flex;justify-content:space-between;gap:12px}.rel{height:18px;background:#333;margin:6px 0}.baris p{margin:0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--p));transition:width 1.4s .3s}.tampil .bar{width:var(--n)}
+form{border:3px solid var(--h);box-shadow:10px 10px 0 var(--b);padding:24px}
+fieldset{border:0;padding:0;margin:0;display:none}fieldset.aktif{display:block;animation:geser .35s}
+@keyframes geser{from{transform:translateX(30px);opacity:0}}
+label{display:block;font-weight:600;margin-bottom:14px}
+input:not([type=checkbox]),select{display:block;width:100%;padding:11px;border:2px solid var(--h);font:inherit;margin-top:4px}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.langkah{height:8px;background:#eee;margin-bottom:20px}.langkah i{display:block;height:100%;background:var(--b);transition:width .4s}
+.rek{border:3px dashed var(--p);padding:16px;margin-bottom:16px}.nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.hp{position:absolute;left:-9999px}#pesan{font-weight:800}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--bg:#fff;--fg:#050505}
+:root[data-theme=dark]{--bg:#0d0d14;--fg:#fff;color-scheme:dark}
+body,input,select{background:var(--bg);color:var(--fg)}body{transition:background .3s,color .3s}
+form,input:not([type=checkbox]),select,.btn{border-color:var(--fg)}.btn{color:#050505;box-shadow:5px 5px 0 var(--fg)}
+.langkah{background:#8884}section{scroll-margin-top:60px}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);display:flex;align-items:center;gap:18px;padding:10px 20px;border-bottom:3px solid var(--p)}
+nav strong{font:1.6rem Bangers;margin-right:auto}nav a{color:var(--fg);text-decoration:none;font-weight:600}
+nav a:hover,nav a.on{color:var(--p)}nav button{background:none;border:2px solid var(--fg);color:var(--fg);padding:5px 10px;cursor:pointer;font:inherit}
+#menu{display:none}#baca{position:absolute;left:0;bottom:-3px;height:3px;background:var(--b)}
+@media(max-width:650px){#menu{display:block}#links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:16px;border-bottom:3px solid var(--p)}#links.buka{display:grid;gap:12px}}
+header img{background:#fff;border-radius:24px;transition:transform .15s}
+.jalur{overflow:hidden;background:var(--p);color:#050505;font:1.6rem Bangers;white-space:nowrap;padding:6px}
+.jalur div{display:inline-block;animation:lari 18s linear infinite}@keyframes lari{to{transform:translateX(-50%)}}
+.alur{padding-left:22px}.alur li{margin-bottom:14px;padding:12px;border-left:5px solid var(--b);transition:transform .2s}.alur li:hover{transform:translateX(10px)}
+.kertas{position:fixed;top:-12px;width:9px;height:16px;z-index:20;pointer-events:none;animation:jatuh 2.5s ease-in forwards}
+@keyframes jatuh{to{transform:translateY(105vh) rotate(720deg)}}
+.muncul{opacity:0;translate:0 50px;transition:opacity .7s,translate .7s,transform .2s}
+.muncul.kiri{translate:-70px 0}.muncul.tampil{opacity:1;translate:0 0}
+</style></head><body>
+<nav><strong>Pocket Cinema</strong>
+<div id="links"><a href="#beranda">Beranda</a> <a href="#alur">Alur</a> <a href="#nilai">Penilaian</a> <a href="#faq">FAQ</a> <a href="#daftar">Daftar</a></div>
+<button id="tema" aria-label="Ganti mode gelap atau terang"></button><button id="menu" aria-label="Buka menu">☰</button><i id="baca"></i></nav>
+<div class="clap"></div>
+<header id="beranda">
+<img src="logo.jpg" alt="Pocket Cinema, Ilmu Komunikasi C 2026">
+<h1>Lomba film pendek. Ceritamu, layar kami.</h1>
+<div id="timer"></div>
+<a class="btn" href="#daftar">Daftar sekarang</a> <button class="btn" id="aksi" style="background:var(--b)">Action! 🎬</button>
+</header>
+<div class="jalur" aria-hidden="true"><div id="teks"></div></div>
+<section id="alur"><h2>Alur lomba</h2><ol class="alur"><li><b>Daftar dan bayar.</b> Isi formulir, unggah bukti transfer.</li><li><b>Verifikasi.</b> Panitia mengecek pembayaran.</li><li><b>Penjurian.</b> Juri menilai film sesuai kriteria.</li><li><b>Pengumuman.</b> Pemenang dihubungi panitia.</li></ol></section>
+<section class="gelap" id="nilai"><h2>Kriteria penilaian</h2><div id="kriteria"></div></section>
+<section id="faq"><h2>Pertanyaan umum</h2>
+<details><summary>Boleh daftar sendirian?</summary><p>Boleh. Isi nama tim dengan nama karyamu.</p></details>
+<details><summary>Kapan pembayaran diverifikasi?</summary><p>Maksimal 2x24 jam.</p></details>
+<details><summary>Bagaimana mengirim film?</summary><p>Lewat link Google Drive atau YouTube yang bisa diakses juri.</p></details></section>
+<section id="daftar"><h2>Formulir pendaftaran</h2>
+<form id="form">
+<div class="langkah"><i id="prog"></i></div>
+<fieldset class="aktif">
+<label>Nama tim<input name="tim" required maxlength="80"></label>
+<label>Nama ketua<input name="ketua" required maxlength="80"></label>
+<label>Asal sekolah/kampus<input name="instansi" required maxlength="120"></label>
+<label>Email<input name="email" type="email" required></label>
+<label>Nomor WhatsApp<input name="wa" type="tel" required pattern="[0-9+]{9,15}"></label>
+</fieldset>
+<fieldset>
+<label>Judul film<input name="judul" required maxlength="120"></label>
+<label>Kategori<select name="kategori" id="kategori" required></select></label>
+<label>Link film (Google Drive/YouTube)<input name="link" type="url" required></label>
+<label><input type="checkbox" required> Karya ini asli buatan tim kami</label>
+</fieldset>
+<fieldset>
+<div class="rek" id="rek"></div>
+<label>Nama pemilik rekening pengirim<input name="pengirim" required maxlength="80"></label>
+<label>Bukti transfer (JPG, PNG, atau PDF, maks. 3 MB)<input id="bukti" type="file" accept="image/jpeg,image/png,application/pdf" required></label>
+</fieldset>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p id="pesan" role="status"></p>
+<div class="nav"><button type="button" class="btn" id="back">Kembali</button><button class="btn" id="next">Lanjut</button></div>
+</form></section>
+<script>
+/* ====== EDIT DI SINI ====== */
+const DEADLINE = "2027-02-28T23:59:00+07:00";
+const BIAYA = "Rp75.000";
+const REKENING = "Bank BCA 1234567890 a.n. Panitia Pocket Cinema (CONTOH, ganti!)";
+const KATEGORI = ["Pelajar","Mahasiswa","Umum"];
+const KRITERIA = [ // [nama, bobot %, penjelasan]
+ ["Ide dan orisinalitas",30,"Gagasan segar dan sesuai tema."],
+ ["Cerita dan penyutradaraan",25,"Alur jelas, emosi tersampaikan."],
+ ["Sinematografi",20,"Komposisi, pencahayaan, dan gerak kamera."],
+ ["Editing dan suara",15,"Ritme potongan, audio jernih."],
+ ["Pesan komunikasi",10,"Pesan mudah ditangkap penonton."]];
+/* ========================== */
+const $=s=>document.querySelector(s), F=$("#form"), sets=[...F.querySelectorAll("fieldset")];
+$("#kriteria").innerHTML=KRITERIA.map(([n,b,d])=>`<div class="baris"><div class="judul"><b>${n}</b><b>${b}%</b></div><div class="rel"><div class="bar" style="--n:${b}%"></div></div><p>${d}</p></div>`).join("");
+$("#kategori").innerHTML='<option value="">Pilih kategori</option>'+KATEGORI.map(k=>`<option>${k}</option>`).join("");
+$("#rek").innerHTML=`Transfer <b>${BIAYA}</b> ke:<br><b>${REKENING}</b><br>Panitia memeriksa bukti transfer secara manual.`;
+const root=document.documentElement;
+function tema(t){root.dataset.theme=t;$("#tema").textContent=t=="dark"?"☀️":"🌙"}
+let simpan;try{simpan=localStorage.getItem("tema")}catch{}
+tema(simpan||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+$("#tema").onclick=()=>{const t=root.dataset.theme=="dark"?"light":"dark";tema(t);try{localStorage.setItem("tema",t)}catch{}};
+$("#menu").onclick=()=>$("#links").classList.toggle("buka");$("#links").onclick=()=>$("#links").classList.remove("buka");
+addEventListener("scroll",()=>{$("#baca").style.width=scrollY/(root.scrollHeight-innerHeight)*100+"%";
+ let id="beranda";document.querySelectorAll("header[id],section[id]").forEach(x=>{if(x.getBoundingClientRect().top<150)id=x.id});
+ document.querySelectorAll("#links a").forEach(a=>a.classList.toggle("on",a.hash=="#"+id))});
+const tenang=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function konfeti(){if(tenang)return;for(let n=0;n<70;n++){const k=document.createElement("i");k.className="kertas";
+ k.style.cssText=`left:${Math.random()*100}vw;background:${["#ff036c","#0094ff","#888"][n%3]};animation-delay:${Math.random()*.6}s`;
+ document.body.append(k);setTimeout(()=>k.remove(),3400)}}
+$("#aksi").onclick=konfeti;
+const logo=$("header img");
+$("header").onpointermove=e=>{if(!tenang)logo.style.transform=`perspective(700px) rotateY(${(e.clientX/innerWidth-.5)*20}deg) rotateX(${(.5-e.clientY/innerHeight)*12}deg)`};
+$("header").onpointerleave=()=>logo.style.transform="";
+$("#teks").textContent="Lights, camera, action! 🎬 Pocket Cinema 2026 🍿 ".repeat(8);
+const tutup=()=>Date.now()>new Date(DEADLINE);
+function waktu(){let s=Math.max(0,(new Date(DEADLINE)-Date.now())/1000|0);
+ $("#timer").innerHTML=[["hari",s/86400],["jam",s/3600%24],["menit",s/60%60],["detik",s%60]].map(([l,v])=>`<span><b>${v|0}</b>${l}</span>`).join("")}
+waktu();setInterval(waktu,1000);
+let i=0;
+function tampil(){sets.forEach((f,n)=>f.classList.toggle("aktif",n==i));$("#prog").style.width=(i+1)/3*100+"%";
+ $("#back").style.visibility=i?"visible":"hidden";$("#next").textContent=i<2?"Lanjut":"Kirim pendaftaran";$("#pesan").textContent=""}
+tampil();$("#back").onclick=()=>{i--;tampil()};
+F.noValidate=true;
+F.onsubmit=async e=>{e.preventDefault();
+ if(![...sets[i].querySelectorAll("input,select")].every(x=>x.reportValidity()))return;
+ if(i<2){i++;return tampil()}
+ const p=$("#pesan"),f=$("#bukti").files[0];
+ if(tutup())return p.textContent="Pendaftaran sudah ditutup.";
+ if(f.size>3*1024*1024)return p.textContent="File terlalu besar. Kompres sampai di bawah 3 MB.";
+ $("#next").disabled=true;p.textContent="Mengirim, mohon tunggu...";
+ try{
+  const data=Object.fromEntries(new FormData(F));
+  data.bukti=await new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(f)});
+  data.mime=f.type;
+  const res=await fetch("/api/daftar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+  const j=await res.json();if(!j.ok)throw Error(j.error);
+  F.innerHTML=`<h2>Pendaftaran terkirim!</h2><p>Kode pendaftaran: <b>${j.id}</b><br>Simpan kode ini. Status pembayaran menunggu verifikasi panitia.</p>`;konfeti();
+ }catch(err){p.textContent="Belum terkirim: "+err.message+". Coba lagi.";$("#next").disabled=false}
+};
+const lihat=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("tampil");lihat.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll("section h2,.baris,.alur li,#faq details,#form").forEach(x=>{x.classList.add("muncul");if(x.matches(".baris,.alur li"))x.classList.add("kiri");lihat.observe(x)});
+</script></body></html>
